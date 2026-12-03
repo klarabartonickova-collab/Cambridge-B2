@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cambridge B2 First (FCE) – Complete Practice Test</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --accent: #0f766e;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --warning-bg: #fef3c7;
+      --radius: 10px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .timer-btn {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Main Paper Tabs */
+    .paper-tabs {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+      overflow-x: auto;
+    }
+
+    .paper-tabs-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .paper-tab {
+      padding: 0.9rem 1.25rem;
+      border: none;
+      background: transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .paper-tab:hover {
+      color: var(--primary);
+    }
+
+    .paper-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: var(--primary);
+      margin-left: 0.35rem;
+    }
+
+    /* Container */
+    main {
+      max-width: 1120px;
+      margin: 1.75rem auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    .paper-section {
+      display: none;
+    }
+
+    .paper-section.active {
+      display: block;
+    }
+
+    /* Sub-part pills */
+    .part-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .part-pill {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .part-pill:hover {
+      border-color: var(--primary-light);
+      color: var(--primary-light);
+    }
+
+    .part-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .part-panel {
+      display: none;
+    }
+
+    .part-panel.active {
+      display: block;
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .part-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .part-header h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .part-header p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .passage-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary-light);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .passage-box h3 {
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+      font-size: 1.12rem;
+    }
+
+    .passage-box p {
+      margin-bottom: 0.85rem;
+    }
+
+    .passage-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .gap-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.05rem 0.45rem;
+      border-radius: 4px;
+      margin: 0 0.15rem;
+    }
+
+    .inline-input {
+      border: none;
+      border-bottom: 2px solid var(--primary-light);
+      background: #fff;
+      padding: 0.15rem 0.45rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+      width: 135px;
+      border-radius: 4px 4px 0 0;
+      outline: none;
+      transition: background 0.2s;
+    }
+
+    .inline-input:focus {
+      background: #eff6ff;
+    }
+
+    .root-word {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    /* Questions Grid */
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .q-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      background: #fcfdff;
+    }
+
+    .q-item.single-col {
+      margin-bottom: 1rem;
+    }
+
+    .q-title {
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      font-size: 0.96rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.15s;
+    }
+
+    .opt-label:hover {
+      border-color: var(--primary-light);
+      background: #f8fafc;
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 0.25rem;
+      accent-color: var(--primary);
+    }
+
+    /* Transformations */
+    .transform-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+      background: #fcfdff;
+    }
+
+    .key-word-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      font-weight: 800;
+      padding: 0.15rem 0.6rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      margin: 0.45rem 0;
+      letter-spacing: 0.05em;
+    }
+
+    .transform-input {
+      width: 260px;
+      max-width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Select dropdowns */
+    select.gap-select {
+      padding: 0.3rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--primary-light);
+      font-weight: 600;
+      color: var(--primary);
+      background: #fff;
+      font-size: 0.92rem;
+    }
+
+    /* Feedback states */
+    .correct-field {
+      background-color: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: var(--success) !important;
+    }
+
+    .wrong-field {
+      background-color: var(--error-bg) !important;
+      border-color: var(--error) !important;
+      color: var(--error) !important;
+    }
+
+    .feedback-note {
+      display: none;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .feedback-note.show {
+      display: block;
+    }
+
+    .feedback-note.ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .feedback-note.err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .score-pill {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+
+    /* Writing & Speaking */
+    textarea.writing-area {
+      width: 100%;
+      min-height: 240px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      resize: vertical;
+      margin-top: 0.75rem;
+    }
+
+    .word-counter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .word-status {
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .model-box {
+      display: none;
+      margin-top: 1rem;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 1.15rem;
+      font-size: 0.93rem;
+    }
+
+    .model-box.show {
+      display: block;
+    }
+
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0;
+    }
+
+    .mindmap-node {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 0.85rem;
+      text-align: center;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .mindmap-center {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+
+    .phrase-bank {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .phrase-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    .phrase-card h4 {
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .phrase-card ul {
+      padding-left: 1.1rem;
+    }
+
+    .audio-notice {
+      background: var(--warning-bg);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .transcript-box {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .transcript-box.show {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 1.1rem; }
+      .inline-input { width: 110px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Cambridge B2 First (FCE) – Exam 1 Practice Suite</h1>
+      <p>Based on Test-English B2 First (FCE) Full Exam Structure (4 Papers)</p>
+    </div>
+    <div class="timer-box">
+      <span>⏱ <span id="timer-display">75:00</span></span>
+      <button class="timer-btn" id="timer-toggle" onclick="toggleTimer()">Start</button>
+      <button class="timer-btn" onclick="resetTimer()">Reset</button>
+    </div>
+  </div>
+</header>
+
+<nav class="paper-tabs">
+  <div class="paper-tabs-inner">
+    <button class="paper-tab active" onclick="switchPaper('rue', 75, this)">
+      1. Reading &amp; Use of English <span class="badge">7 Parts · 75m</span>
+    </button>
+    <button class="paper-tab" onclick="switchPaper('listening', 40, this)">
+      2. Listening <span class="badge">4 Parts · 40m</span>
+    </button>
+    <button class="paper-tab" onclick="switchPaper('writing', 80, this)">
+      3. Writing <span class="badge">2 Parts · 80m</span>
+    </button>
+    <button class="paper-tab" onclick="switchPaper('speaking', 14, this)">
+      4. Speaking <span class="badge">4 Parts · 14m</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <!-- ========================================================= -->
+  <!-- PAPER 1: READING AND USE OF ENGLISH                       -->
+  <!-- ========================================================= -->
+  <section id="paper-rue" class="paper-section active">
+    <div class="part-nav" id="rue-nav">
+      <button class="part-pill active" onclick="switchSubPart('rue', 1, this)">Part 1: Multiple-Choice Cloze</button>
+      <button class="part-pill" onclick="switchSubPart('rue', 2, this)">Part 2: Open Cloze</button>
+      <button class="part-pill" onclick="switchSubPart('rue', 3, this)">Part 3: Word Formation</button>
+      <button class="part-pill" onclick="switchSubPart('rue', 4, this)">Part 4: Key Word Transformations</button>
+      <button class="part-pill" onclick="switchSubPart('rue', 5, this)">Part 5: Multiple Choice</button>
+      <button class="part-pill" onclick="switchSubPart('rue', 6, this)">Part 6: Gapped Text</button>
+      <button class="part-pill" onclick="switchSubPart('rue', 7, this)">Part 7: Multiple Matching</button>
+    </div>
+
+    <!-- RUE PART 1 -->
+    <div id="rue-part-1" class="part-panel active card">
+      <div class="part-header">
+        <h2>Part 1 – Questions 1 to 8 (Multiple-Choice Cloze)</h2>
+        <p>Read the text below and decide which answer (A, B, C or D) best fits each gap.</p>
+      </div>
+      <div class="passage-box">
+        <h3>The Mystery of Ancient Inks</h3>
+        <p>In recent years, researchers have been fascinated by the discovery of ancient inks used in manuscripts and artworks. These inks, some of which are over 2000 years old, have turned <span class="gap-num">1</span> in various archaeological sites around the world. The composition of these inks often <span class="gap-num">2</span> clues about the methods and materials used by ancient civilizations.</p>
+        <p>One particular ink found in an Egyptian tomb was made using a mixture of soot and gum. It had been blended with a unique metal, which <span class="gap-num">3</span> that it was used for special documents or ceremonial purposes. “The complexity of the ink's composition is truly <span class="gap-num">4</span>,” says Dr. Emily Carson, a chemist specializing in historical artifacts. “It shows a high level of skill and knowledge of materials.”</p>
+        <p>These ancient inks have <span class="gap-num">5</span> interest among historians and chemists alike. They provide <span class="gap-num">6</span> not only into the writing practices of the past but also into the cultural and trade connections of the time. In some cases, the ink's resilience through the centuries is a <span class="gap-num">7</span> of the advanced techniques used in its creation.</p>
+        <p>Interestingly, the ability of these inks to withstand the test of time has puzzled many researchers. <span class="gap-num">8</span> exposure to harsh environments, many of these inks have remained remarkably intact, preserving the history written with them.</p>
+      </div>
+      <div id="rue1-questions" class="q-grid"></div>
+      <div class="action-bar">
+        <div>
+          <button class="btn btn-primary" onclick="checkMCQ('rue1')">Check Part 1</button>
+          <button class="btn btn-secondary" onclick="resetMCQ('rue1')">Reset</button>
+        </div>
+        <span class="score-pill" id="score-rue1">Score: 0 / 8</span>
+      </div>
+    </div>
+
+    <!-- RUE PART 2 -->
+    <div id="rue-part-2" class="part-panel card">
+      <div class="part-header">
+        <h2>Part 2 – Questions 9 to 16 (Open Cloze)</h2>
+        <p>Read the text below and think of the word which best fits each gap. Use only <strong>one word</strong> in each gap.</p>
+      </div>
+      <div class="passage-box">
+        <h3>The Platypus</h3>
+        <p>The platypus is an unusual creature because it looks <span class="gap-num">9</span> <input type="text" class="inline-input" id="q9" placeholder="word 9" /> a bird, and it can swim, but it also lives on land. The platypus has soft brown fur, feet like a duck, a tail, and a bill. The platypus <span class="gap-num">10</span> <input type="text" class="inline-input" id="q10" placeholder="word 10" /> eggs and keeps them in a nest. It belongs to a species called 'Monotremes'.</p>
+        <p>The platypus lives on an island called Tasmania, which is just south of Australia. It <span class="gap-num">11</span> <input type="text" class="inline-input" id="q11" placeholder="word 11" /> time in small rivers and streams <span class="gap-num">12</span> <input type="text" class="inline-input" id="q12" placeholder="word 12" /> it builds a home just above the water. <span class="gap-num">13</span> <input type="text" class="inline-input" id="q13" placeholder="word 13" /> the platypus can live on land, it prefers the water and spends about 12 hours per day swimming in the river.</p>
+        <p>One of the <span class="gap-num">14</span> <input type="text" class="inline-input" id="q14" placeholder="word 14" /> interesting features of the platypus is its special electric sense. That means a platypus can locate its victim using an electric field in its bill. Only the dolphin shares this same ability. The platypus is a meat-eater, so it likes to eat fish and worms in the river. <span class="gap-num">15</span> <input type="text" class="inline-input" id="q15" placeholder="word 15" />, the platypus has predators, too. It is a delicious meal for crocodiles and owls, so it must watch <span class="gap-num">16</span> <input type="text" class="inline-input" id="q16" placeholder="word 16" /> for these animals.</p>
+      </div>
+      <div id="feedback-rue2" class="feedback-note"></div>
+      <div class="action-bar">
+        <div>
+          <button class="btn btn-primary" onclick="checkTextInputs('rue2')">Check Part 2</button>
+          <button class="btn btn-secondary" onclick="resetTextInputs('rue2')">Reset</button>
+        </div>
+        <span class="score-pill" id="score-rue2">Score: 0 / 8</span>
+      </div>
+    </div>
+
+    <!-- RUE PART 3 -->
+    <div id="rue-part-3" class="part-panel card">
+      <div class="part-header">
+        <h2>Part 3 – Questions 17 to 24 (Word Formation)</h2>
+        <p>Read the text below. Use the word given in capitals after each gap to form a word that fits in the sentence.</p>
+      </div>
+      <div class="passage-box">
+        <p><em>Example: He has always shown great <strong>dedication</strong> (DEDICATE) to the cause.</em></p>
+        <p>Do you know how to play an instrument? Some people think you need to be very <span class="gap-num">17</span> <input type="text" class="inline-input" id="q17" /> <span class="root-word">(TALENT)</span> to play well. While that may be true, the best musicians are people who have dedicated a lot of practice to developing their <span class="gap-num">18</span> <input type="text" class="inline-input" id="q18" /> <span class="root-word">(ABLE)</span>. The first step is to choose an instrument you really like to play. Then, it's a good idea to find a good tutor who can show you the basic rules of music. Once you learn <span class="gap-num">19</span> <input type="text" class="inline-input" id="q19" /> <span class="root-word">(MUSIC)</span> theory, you can start to practice songs and pieces.</p>
+        <p>It's important to remember that ninety percent of your <span class="gap-num">20</span> <input type
